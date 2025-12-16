@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="bg">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Счетоводна кантора - Моневи</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="footer.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-gradient fixed-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="#" style="margin-right: auto;">
+                <i class="fas fa-gem"></i>
+                Счетоводна кантора - Моневи
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav2">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav2">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Начало</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">ЧЗВ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакти</a>
+                    </li>
+                    <li class="nav-item" id="loginBtn">
+                        <button class="btn btn-outline-light ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-sign-in-alt"></i> Вход
+                        </button>
+                    </li>
+                    <li class="nav-item d-none" id="profileBtn">
+                        <button class="btn btn-outline-light ms-2" data-bs-toggle="modal"
+                            data-bs-target="#settingsModal">
+                            <i class="fas fa-user-circle"></i> <span id="userName">Профил</span>
+                        </button>
+                    </li>
+                    <li class="nav-item d-none" id="logoutBtn">
+                        <button class="btn btn-outline-danger ms-2" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Изход
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-1 d-flex align-items-center justify-content-center text-white">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-3 fw-bold mb-4">Счетоводна кантора - Моневи</h1>
+                    <p class="lead mb-5">Сигурни решения за вашия бизнес</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a class="btn btn-primary btn-lg " href="contact.html">
+                            <i class="fas fa-rocket me-2"></i>
+                            Безплатна онлайн консултация
+                        </a>
+                        <a class="btn btn-outline-light btn-lg" href="services.html">
+                            Услуги
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-5">
+                <span class="custom-badge text-white mb-3 d-inline-block">Услуги</span>
+                <h2 class="display-5 fw-bold mb-3">Какво предлагаме</h2>
+                <p class="text-muted">Разгледайте част от нашите услуги</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card h-100 p-4">
+                    <div class="icon-wrapper mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white"
+                            class="bi bi-calculator" viewBox="0 0 16 16">
+                            <path
+                                d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h8zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4z" />
+                            <path
+                                d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-2zm0 4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-4z" />
+                        </svg>
+                    </div>
+                    <h4 class="service-title text-center mb-3">Осчетоводяване</h4>
+                    <p class="service-text text-center">Пълно счетоводно обслужване на вашата фирма</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card h-100 p-4">
+                    <div class="icon-wrapper mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" viewBox="0 0 24 24">
+                            <path
+                                d="M10 16v-1H3.01L3 19c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2v-4h-7v1h-4zm10-9h-4.01V5l-2-2h-4l-2 2v2H4c-1.1 0-2 .9-2 2v3c0 1.11.89 2 2 2h6v-2h4v2h6c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-6 0h-4V5h4v2z" />
+                        </svg>
+                    </div>
+                    <h4 class="service-title text-center mb-3">Трудови договори</h4>
+                    <p class="service-text text-center">Изготвяне на трудови договори и документи</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card h-100 p-4">
+                    <div class="icon-wrapper mb-4">
+                        <svg width="40" height="40" fill="white" viewBox="0 0 16 16" class="bi bi-graph-up">
+                            <path
+                                d="M0 0h1v15h15v1H0V0Zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07Z" />
+                        </svg>
+                    </div>
+                    <h4 class="service-title text-center mb-3">Регистриране по ЗДДС</h4>
+                    <p class="service-text text-center">Помощ при регистрация и деклариране на ДДС</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <span class="badge bg-primary mb-3 fs-6">За нас</span>
+                    <h2 class="display-5 fw-bold mb-4">Кои сме ние?</h2>
+                    <p class="lead text-muted mb-4">
+                        Счетоводна кантора - Моневи е вашият надежден партньор в света на финансите и счетоводството.
+                    </p>
+                    <p class="text-muted mb-4">
+                        С над 15 години опит в бранша, ние предлагаме професионални счетоводни услуги за малки и средни
+                        предприятия в цяла България. Нашият екип от професионални счетоводители
+                        работи всеки ден, за да осигури успеха на вашия бизнес.
+                    </p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle p-2 me-3"
+                                    style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">15+ години опит</h6>
+                                    <small class="text-muted">В счетоводството</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle p-2 me-3"
+                                    style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">70+ клиента</h6>
+                                    <small class="text-muted">Доверили се на нас</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle p-2 me-3"
+                                    style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">24/7 поддръжка</h6>
+                                    <small class="text-muted">Винаги на разположение</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle p-2 me-3"
+                                    style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">100% Надеждност</h6>
+                                    <small class="text-muted">Гарантирано качество</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                        style="width: 70px; height: 70px;">
+                                        <i class="fas fa-award text-primary fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Професионализъм</h5>
+                                    <p class="card-text text-muted small">Сертифицирани експерти с дългогодишен опит</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                        style="width: 70px; height: 70px;">
+                                        <i class="fas fa-shield-alt text-primary fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Сигурност</h5>
+                                    <p class="card-text text-muted small">Вашите данни са защитени при нас</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                        style="width: 70px; height: 70px;">
+                                        <i class="fas fa-clock text-primary fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Навременност</h5>
+                                    <p class="card-text text-muted small">Винаги спазваме сроковете</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                        style="width: 70px; height: 70px;">
+                                        <i class="fas fa-handshake text-primary fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Партньорство</h5>
+                                    <p class="card-text text-muted small">Вашият успех е нашата цел</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Добре дошли!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email адрес</label>
+                            <div class="input-group">
+                                <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com"
+                                    required>
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Парола</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword"
+                                    placeholder="Въведете вашата парола" required>
+                                <span class="input-group-text password-toggle" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="toggleIcon"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="form-check">
+                            <div>
+                                <input type="checkbox" class="form-check-input" id="remember">
+                                <label class="form-check-label" for="remember">Запомни ме</label>
+                            </div>
+                            <a href="#" class="text-decoration-none">Забравена парола?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-login text-white mt-3">Вход</button>
+
+                        <div class="divider">
+                            <span>или продължи със</span>
+                        </div>
+
+                        <div class="social-login">
+                            <button type="button" class="btn btn-social" onclick="socialLogin('Google')">
+                                <i class="fab fa-google"></i>Google
+                            </button>
+                            <button type="button" class="btn btn-social" onclick="socialLogin('Facebook')">
+                                <i class="fab fa-facebook-f"></i>Facebook
+                            </button>
+                        </div>
+
+                        <div class="register-link">
+                            Нямате акаунт? <a href="#" class="text-decoration-none">Регистрирайте се сега</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Настройки на профила</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="settingsForm">
+                        <div class="text-center mb-4">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                style="width: 120px; height: 120px;">
+                                <i class="fas fa-user fa-3x"></i>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-camera me-2"></i>Промени снимка
+                                </button>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 fw-bold">Лична информация</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Име</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="Иван">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Фамилия</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="Иванов">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email адрес</label>
+                                <input type="email" class="form-control" id="settingsEmail"
+                                    placeholder="ivan@example.com" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Телефон</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+359 888 123 456">
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 fw-bold">Фирмена информация</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Име на фирма</label>
+                                <input type="text" class="form-control" id="companyName" placeholder="Моя фирма ООД">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">ЕИК/БУЛСТАТ</label>
+                                <input type="text" class="form-control" id="bulstat" placeholder="123456789">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">ДДС номер</label>
+                                <input type="text" class="form-control" id="vat" placeholder="BG123456789">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Правна форма</label>
+                                <select class="form-select" id="legalForm">
+                                    <option selected>Изберете...</option>
+                                    <option value="eood">ЕООД</option>
+                                    <option value="ood">ООД</option>
+                                    <option value="ad">АД</option>
+                                    <option value="et">ЕТ</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Адрес на фирмата</label>
+                                <input type="text" class="form-control" id="address"
+                                    placeholder="гр. София, ул. Примерна 1">
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 fw-bold">Настройки за известия</h6>
+                        <div class="mb-4">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="emailNotif" checked>
+                                <label class="form-check-label" for="emailNotif">
+                                    Email известия за срокове
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="smsNotif">
+                                <label class="form-check-label" for="smsNotif">
+                                    SMS известия
+                                </label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="newsNotif" checked>
+                                <label class="form-check-label" for="newsNotif">
+                                    Новини и актуализации
+                                </label>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 fw-bold">Сигурност</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Нова парола</label>
+                                <input type="password" class="form-control" id="newPassword"
+                                    placeholder="Оставете празно за без промяна">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Потвърдете паролата</label>
+                                <input type="password" class="form-control" id="confirmPassword"
+                                    placeholder="Повторете новата парола">
+                            </div>
+                            <div class="col-12">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отказ</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSettings()">
+                        <i class="fas fa-save me-2"></i>Запази промените
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="gradient-footer text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-gem me-2"></i>Счетоводна кантора Моневи
+                    </h5>
+                    <p class="opacity-75">Вашият надежден партньор за професионални счетоводни услуги. Над 15 години опит в бранша.</p>
+                    <div class="d-flex gap-2 mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Бързи връзки</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="footer-link">Начало</a></li>
+                        <li class="mb-2"><a href="services.html" class="footer-link">Услуги</a></li>
+                        <li class="mb-2"><a href="faq.html" class="footer-link">ЧЗВ</a></li>
+                        <li class="mb-2"><a href="contact.html" class="footer-link">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-3">Услуги</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="services.html" class="footer-link">Осчетоводяване</a></li>
+                        <li class="mb-2"><a href="services.html" class="footer-link">Трудови договори</a></li>
+                        <li class="mb-2"><a href="services.html" class="footer-link">Регистрация ЗДДС</a></li>
+                        <li class="mb-2"><a href="services.html" class="footer-link">Данъчни декларации</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Свържете се с нас</h6>
+                    <p class="opacity-75 mb-2"><i class="fas fa-map-marker-alt me-2"></i>гр. Бургас, ж.к. Славейков</p>
+                    <p class="opacity-75 mb-2"><i class="fas fa-phone me-2"></i>+359 123 456 789</p>
+                    <p class="opacity-75 mb-3"><i class="fas fa-envelope me-2"></i>nmonev@abv.bg</p>
+                    <div class="input-group mt-3">
+                        <input type="email" class="form-control newsletter-input" placeholder="Вашият email">
+                        <button class="btn btn-light px-4" type="button">Абонирай се</button>
+                    </div>
+                    <small class="opacity-75 d-block mt-2">Абонирайте се за новини и актуализации</small>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <small class="opacity-75">© 2025 Счетоводна кантора Моневи. Всички права запазени.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('loginPassword');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+
+            if (email && password) {
+
+                const userData = {
+                    email: email,
+                    firstName: email.split('@')[0],
+                    isLoggedIn: true
+                };
+                localStorage.setItem('userData', JSON.stringify(userData));
+
+
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                loginModal.hide();
+
+
+                updateUIAfterLogin(userData);
+
+
+                setTimeout(() => {
+                    const settingsModal = new bootstrap.Modal(document.getElementById('settingsModal'));
+                    settingsModal.show();
+                }, 500);
+            }
+        });
+
+        // Social login
+        function socialLogin(provider) {
+            const userData = {
+                email: `user@${provider.toLowerCase()}.com`,
+                firstName: provider + ' User',
+                isLoggedIn: true
+            };
+            localStorage.setItem('userData', JSON.stringify(userData));
+
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            loginModal.hide();
+
+            updateUIAfterLogin(userData);
+
+            setTimeout(() => {
+                const settingsModal = new bootstrap.Modal(document.getElementById('settingsModal'));
+                settingsModal.show();
+            }, 500);
+        }
+
+
+        function updateUIAfterLogin(userData) {
+            document.getElementById('loginBtn').classList.add('d-none');
+            document.getElementById('profileBtn').classList.remove('d-none');
+            document.getElementById('logoutBtn').classList.remove('d-none');
+            document.getElementById('userName').textContent = userData.firstName;
+            document.getElementById('settingsEmail').value = userData.email;
+        }
+
+
+        function logout() {
+            localStorage.removeItem('userData');
+            document.getElementById('loginBtn').classList.remove('d-none');
+            document.getElementById('profileBtn').classList.add('d-none');
+            document.getElementById('logoutBtn').classList.add('d-none');
+
+
+            document.getElementById('loginForm').reset();
+            document.getElementById('settingsForm').reset();
+        }
+
+
+        function saveSettings() {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+
+            userData.firstName = document.getElementById('firstName').value || userData.firstName;
+            userData.lastName = document.getElementById('lastName').value;
+            userData.phone = document.getElementById('phone').value;
+            userData.companyName = document.getElementById('companyName').value;
+            userData.bulstat = document.getElementById('bulstat').value;
+            userData.vat = document.getElementById('vat').value;
+            userData.legalForm = document.getElementById('legalForm').value;
+            userData.address = document.getElementById('address').value;
+
+            localStorage.setItem('userData', JSON.stringify(userData));
+
+            const settingsModal = bootstrap.Modal.getInstance(document.getElementById('settingsModal'));
+            settingsModal.hide();
+
+
+            document.getElementById('userName').textContent = userData.firstName;
+
+
+            alert('Настройките са запазени успешно!');
+        }
+
+
+        window.addEventListener('DOMContentLoaded', function () {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            if (userData && userData.isLoggedIn) {
+                updateUIAfterLogin(userData);
+
+
+                if (userData.firstName) document.getElementById('firstName').value = userData.firstName;
+                if (userData.lastName) document.getElementById('lastName').value = userData.lastName;
+                if (userData.phone) document.getElementById('phone').value = userData.phone;
+                if (userData.companyName) document.getElementById('companyName').value = userData.companyName;
+                if (userData.bulstat) document.getElementById('bulstat').value = userData.bulstat;
+                if (userData.vat) document.getElementById('vat').value = userData.vat;
+                if (userData.legalForm) document.getElementById('legalForm').value = userData.legalForm;
+                if (userData.address) document.getElementById('address').value = userData.address;
+            }
+        });
+    </script>
+</body>
+
+</html>
